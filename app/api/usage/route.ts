@@ -1,7 +1,8 @@
 import source from "@/data/service-usage.json";
 import { normalize } from "@/lib/normalize";
 
-// The bundled snapshot is immutable, so validate it once per server instance.
+// The snapshot is immutable, so Pages can serve the same response at build time.
+export const dynamic = "force-static";
 const snapshot = normalize(source);
 
 export function GET() {
